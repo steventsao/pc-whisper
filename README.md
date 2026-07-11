@@ -1,6 +1,6 @@
 # PC Whisper
 
-A macOS app that records your voice with Whisper and rewrites blunt dictation into a professional message using Apple Intelligence or OpenRouter.
+A macOS app that records your voice with Whisper and rewrites "i dont like that idea at all" into "thank you" using Apple Intelligence or OpenRouter.
 
 Requires macOS 26+, Xcode 26+, and Homebrew.
 
