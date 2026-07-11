@@ -1,0 +1,37 @@
+name: PCWhisper
+options:
+  bundleIdPrefix: com.steventao
+  deploymentTarget:
+    macOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "26.0"
+targets:
+  PCWhisper:
+    type: application
+    platform: macOS
+    sources:
+      - Sources/PCWhisper
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.steventao.pcwhisper
+        PRODUCT_NAME: PCWhisper
+        PRODUCT_MODULE_NAME: PCWhisper
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: PC Whisper
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: PC Whisper records your voice so it can transcribe your message locally.
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: NO
+    scheme:
+      testTargets:
+        - PCWhisperTests
+  PCWhisperTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests/PCWhisperTests
+    dependencies:
+      - target: PCWhisper
