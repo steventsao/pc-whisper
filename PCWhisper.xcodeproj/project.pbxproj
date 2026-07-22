@@ -7,15 +7,23 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		03534AE319DB8FAF192E3DE2 /* RewriteProviderFieldsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F9E45A1FE4ADE655D73F72E /* RewriteProviderFieldsView.swift */; };
 		1B75C6BCAED43FD7D43A2F11 /* AudioRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 060BA966DE014501032C43D9 /* AudioRecorder.swift */; };
+		29148F3998881FEF0E8DB689 /* DirectProviderError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 943C8390A0ED48EE82F5C908 /* DirectProviderError.swift */; };
+		2D626A5B84F0687AC415F2E8 /* PrivacyManifest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7988EA8B7ED046DF74AB7F44 /* PrivacyManifest.swift */; };
 		2ECD4276C8200A1724BCD101 /* WhisperService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E15060BDA19916049CD8AD73 /* WhisperService.swift */; };
+		3094332D300F775905A2C471 /* RewriteSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D89F0BD81672DF9F40498AA5 /* RewriteSettingsView.swift */; };
 		3F64A618570BDC1E25C598F1 /* RewriteServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12FB3746E54DD6869B53BBD9 /* RewriteServiceTests.swift */; };
+		64E4302CE76705F5A38060FD /* PrivacyFieldListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 951FDFC95E10805C01745A36 /* PrivacyFieldListView.swift */; };
+		6995A5EEDE90FB98E9341CC4 /* PrivacyBoundaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EE595DAF14C91F77EFC3103 /* PrivacyBoundaryView.swift */; };
 		75341E05B9438606296B0FC8 /* PCWhisperApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EA91A6476AB7202F30B83F1 /* PCWhisperApp.swift */; };
 		847B439BE9E804B355835E0A /* RewriteService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81DC7B7F62927341CDFB7883 /* RewriteService.swift */; };
-		848967BFEE4C4DBC43D97D2B /* OpenRouterService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2964B340AF02C9E9FFB382 /* OpenRouterService.swift */; };
 		88859DAD2503EDDDB0F4FA8A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F04AB76B6730BEED350BD88 /* ContentView.swift */; };
+		8A3E4C67EB66D096FB314E56 /* DirectProviderServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4439D2ABADFB2119442B54C /* DirectProviderServiceTests.swift */; };
 		93A6C6F6F7FD1C7AA4655840 /* ModelManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39D8179AD618F5C4EFF8F2B3 /* ModelManager.swift */; };
 		A0CAFD35F07B7A8EFF49EC6A /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B75091CCE3DC67D66B372247 /* AppModel.swift */; };
+		BE19D67B12B3B7AD9E4050EE /* PrivacyManifestTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6581ED0CBB0B4BC7FB29493 /* PrivacyManifestTests.swift */; };
+		CA7478AA9882AB4036FE9EDF /* DirectProviderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6733F91CFFF4B5C79C0746DA /* DirectProviderService.swift */; };
 		D0C3A3DE1F34C920D5154AD1 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EE5C34527BA72FC2CB9D4A9 /* KeychainStore.swift */; };
 /* End PBXBuildFile section */
 
@@ -35,13 +43,21 @@
 		12FB3746E54DD6869B53BBD9 /* RewriteServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewriteServiceTests.swift; sourceTree = "<group>"; };
 		1EA91A6476AB7202F30B83F1 /* PCWhisperApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PCWhisperApp.swift; sourceTree = "<group>"; };
 		39D8179AD618F5C4EFF8F2B3 /* ModelManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelManager.swift; sourceTree = "<group>"; };
+		6733F91CFFF4B5C79C0746DA /* DirectProviderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectProviderService.swift; sourceTree = "<group>"; };
 		6EE5C34527BA72FC2CB9D4A9 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		7988EA8B7ED046DF74AB7F44 /* PrivacyManifest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyManifest.swift; sourceTree = "<group>"; };
 		7C00F366FC20FF97BC4988F3 /* PCWhisper.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PCWhisper.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7F04AB76B6730BEED350BD88 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		7F9E45A1FE4ADE655D73F72E /* RewriteProviderFieldsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewriteProviderFieldsView.swift; sourceTree = "<group>"; };
 		81DC7B7F62927341CDFB7883 /* RewriteService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewriteService.swift; sourceTree = "<group>"; };
+		8EE595DAF14C91F77EFC3103 /* PrivacyBoundaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyBoundaryView.swift; sourceTree = "<group>"; };
+		943C8390A0ED48EE82F5C908 /* DirectProviderError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectProviderError.swift; sourceTree = "<group>"; };
+		951FDFC95E10805C01745A36 /* PrivacyFieldListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyFieldListView.swift; sourceTree = "<group>"; };
+		A4439D2ABADFB2119442B54C /* DirectProviderServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectProviderServiceTests.swift; sourceTree = "<group>"; };
 		B75091CCE3DC67D66B372247 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		D89F0BD81672DF9F40498AA5 /* RewriteSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewriteSettingsView.swift; sourceTree = "<group>"; };
 		E15060BDA19916049CD8AD73 /* WhisperService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhisperService.swift; sourceTree = "<group>"; };
-		EE2964B340AF02C9E9FFB382 /* OpenRouterService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenRouterService.swift; sourceTree = "<group>"; };
+		F6581ED0CBB0B4BC7FB29493 /* PrivacyManifestTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyManifestTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -57,6 +73,8 @@
 		AED2C0CB3F0D1E546E1DE8A6 /* PCWhisperTests */ = {
 			isa = PBXGroup;
 			children = (
+				A4439D2ABADFB2119442B54C /* DirectProviderServiceTests.swift */,
+				F6581ED0CBB0B4BC7FB29493 /* PrivacyManifestTests.swift */,
 				12FB3746E54DD6869B53BBD9 /* RewriteServiceTests.swift */,
 			);
 			name = PCWhisperTests;
@@ -78,11 +96,17 @@
 				B75091CCE3DC67D66B372247 /* AppModel.swift */,
 				060BA966DE014501032C43D9 /* AudioRecorder.swift */,
 				7F04AB76B6730BEED350BD88 /* ContentView.swift */,
+				943C8390A0ED48EE82F5C908 /* DirectProviderError.swift */,
+				6733F91CFFF4B5C79C0746DA /* DirectProviderService.swift */,
 				6EE5C34527BA72FC2CB9D4A9 /* KeychainStore.swift */,
 				39D8179AD618F5C4EFF8F2B3 /* ModelManager.swift */,
-				EE2964B340AF02C9E9FFB382 /* OpenRouterService.swift */,
 				1EA91A6476AB7202F30B83F1 /* PCWhisperApp.swift */,
+				8EE595DAF14C91F77EFC3103 /* PrivacyBoundaryView.swift */,
+				951FDFC95E10805C01745A36 /* PrivacyFieldListView.swift */,
+				7988EA8B7ED046DF74AB7F44 /* PrivacyManifest.swift */,
+				7F9E45A1FE4ADE655D73F72E /* RewriteProviderFieldsView.swift */,
 				81DC7B7F62927341CDFB7883 /* RewriteService.swift */,
+				D89F0BD81672DF9F40498AA5 /* RewriteSettingsView.swift */,
 				E15060BDA19916049CD8AD73 /* WhisperService.swift */,
 			);
 			name = PCWhisper;
@@ -142,7 +166,6 @@
 				};
 			};
 			buildConfigurationList = A37C61C258564E1D1129C399 /* Build configuration list for PBXProject "PCWhisper" */;
-			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -152,6 +175,7 @@
 			mainGroup = 32A796084A4B080261403335;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
+			productRefGroup = D353B03A98793F2922AFD0A3 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -169,11 +193,17 @@
 				A0CAFD35F07B7A8EFF49EC6A /* AppModel.swift in Sources */,
 				1B75C6BCAED43FD7D43A2F11 /* AudioRecorder.swift in Sources */,
 				88859DAD2503EDDDB0F4FA8A /* ContentView.swift in Sources */,
+				29148F3998881FEF0E8DB689 /* DirectProviderError.swift in Sources */,
+				CA7478AA9882AB4036FE9EDF /* DirectProviderService.swift in Sources */,
 				D0C3A3DE1F34C920D5154AD1 /* KeychainStore.swift in Sources */,
 				93A6C6F6F7FD1C7AA4655840 /* ModelManager.swift in Sources */,
-				848967BFEE4C4DBC43D97D2B /* OpenRouterService.swift in Sources */,
 				75341E05B9438606296B0FC8 /* PCWhisperApp.swift in Sources */,
+				6995A5EEDE90FB98E9341CC4 /* PrivacyBoundaryView.swift in Sources */,
+				64E4302CE76705F5A38060FD /* PrivacyFieldListView.swift in Sources */,
+				2D626A5B84F0687AC415F2E8 /* PrivacyManifest.swift in Sources */,
+				03534AE319DB8FAF192E3DE2 /* RewriteProviderFieldsView.swift in Sources */,
 				847B439BE9E804B355835E0A /* RewriteService.swift in Sources */,
+				3094332D300F775905A2C471 /* RewriteSettingsView.swift in Sources */,
 				2ECD4276C8200A1724BCD101 /* WhisperService.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -182,6 +212,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8A3E4C67EB66D096FB314E56 /* DirectProviderServiceTests.swift in Sources */,
+				BE19D67B12B3B7AD9E4050EE /* PrivacyManifestTests.swift in Sources */,
 				3F64A618570BDC1E25C598F1 /* RewriteServiceTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

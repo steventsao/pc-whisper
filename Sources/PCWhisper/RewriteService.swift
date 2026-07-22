@@ -4,8 +4,13 @@ import FoundationModels
 enum RewriteService {
     enum Provider: String, CaseIterable, Identifiable {
         case apple = "On-device Apple"
-        case openRouter = "OpenRouter"
+        case openAI = "OpenAI (direct)"
+        case anthropic = "Anthropic (direct)"
+        case custom = "Self-hosted / custom"
+
         var id: String { rawValue }
+
+        var usesNetwork: Bool { self != .apple }
     }
 
     enum Tone: String, CaseIterable, Identifiable {
@@ -25,17 +30,21 @@ enum RewriteService {
         _ input: String,
         tone: Tone,
         provider: Provider = .apple,
-        apiKey: String = "",
-        openRouterModel: String = OpenRouterService.Model.recommended.id
+        remoteConfiguration: DirectProviderService.Configuration? = nil
     ) async throws -> Result {
-        if provider == .openRouter {
-            let text = try await OpenRouterService.rewrite(
+        if provider.usesNetwork {
+            guard let remoteConfiguration else {
+                throw DirectProviderError.missingConfiguration
+            }
+            let text = try await DirectProviderService.rewrite(
                 input,
                 tone: tone,
-                apiKey: apiKey,
-                model: openRouterModel
+                configuration: remoteConfiguration
             )
-            return Result(text: clean(text), source: displayName(for: openRouterModel))
+            return Result(
+                text: clean(text),
+                source: remoteConfiguration.sourceDescription
+            )
         }
         if SystemLanguageModel.default.availability == .available {
             let model = SystemLanguageModel(
@@ -97,11 +106,5 @@ enum RewriteService {
 
     private static func clean(_ text: String) -> String {
         text.trimmingCharacters(in: CharacterSet(charactersIn: " \n\t\"") )
-    }
-
-    private static func displayName(for modelID: String) -> String {
-        OpenRouterService.Model.choices.first(where: { $0.id == modelID })?.name
-            .replacingOccurrences(of: " — recommended", with: "")
-            ?? modelID
     }
 }
