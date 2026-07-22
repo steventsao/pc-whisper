@@ -16,11 +16,26 @@ final class AppModel: ObservableObject {
     @Published var rewriteProvider: RewriteService.Provider {
         didSet { UserDefaults.standard.set(rewriteProvider.rawValue, forKey: "rewriteProvider") }
     }
-    @Published var openRouterModel: String {
-        didSet { UserDefaults.standard.set(openRouterModel, forKey: "openRouterModel") }
+    @Published var openAIModel: String {
+        didSet { UserDefaults.standard.set(openAIModel, forKey: "openAIModel") }
     }
-    @Published var openRouterAPIKey: String {
-        didSet { KeychainStore.save(openRouterAPIKey, account: "openrouter-api-key") }
+    @Published var openAIAPIKey: String {
+        didSet { KeychainStore.save(openAIAPIKey, account: "openai-api-key") }
+    }
+    @Published var anthropicModel: String {
+        didSet { UserDefaults.standard.set(anthropicModel, forKey: "anthropicModel") }
+    }
+    @Published var anthropicAPIKey: String {
+        didSet { KeychainStore.save(anthropicAPIKey, account: "anthropic-api-key") }
+    }
+    @Published var customEndpoint: String {
+        didSet { UserDefaults.standard.set(customEndpoint, forKey: "customEndpoint") }
+    }
+    @Published var customModel: String {
+        didSet { UserDefaults.standard.set(customModel, forKey: "customModel") }
+    }
+    @Published var customAPIKey: String {
+        didSet { KeychainStore.save(customAPIKey, account: "custom-api-key") }
     }
     @Published var modelPath: String
     @Published var rewriteSource = ""
@@ -31,19 +46,31 @@ final class AppModel: ObservableObject {
         rewriteProvider = RewriteService.Provider(
             rawValue: UserDefaults.standard.string(forKey: "rewriteProvider") ?? ""
         ) ?? .apple
-        openRouterModel = UserDefaults.standard.string(forKey: "openRouterModel")
-            ?? OpenRouterService.Model.recommended.id
-        openRouterAPIKey = KeychainStore.load("openrouter-api-key")
+        openAIModel = UserDefaults.standard.string(forKey: "openAIModel")
+            ?? "gpt-5.4-mini"
+        openAIAPIKey = KeychainStore.load("openai-api-key")
+        anthropicModel = UserDefaults.standard.string(forKey: "anthropicModel")
+            ?? "claude-sonnet-5"
+        anthropicAPIKey = KeychainStore.load("anthropic-api-key")
+        customEndpoint = UserDefaults.standard.string(forKey: "customEndpoint")
+            ?? "http://127.0.0.1:11434/v1"
+        customModel = UserDefaults.standard.string(forKey: "customModel")
+            ?? "llama3.2"
+        customAPIKey = KeychainStore.load("custom-api-key")
         modelPath = UserDefaults.standard.string(forKey: "modelPath")
             ?? ModelManager.defaultModelURL.path
     }
 
     var isBusy: Bool { phase != .idle && phase != .recording }
     var hasWhisperModel: Bool { FileManager.default.fileExists(atPath: modelPath) }
+    var privacyManifest: PrivacyManifest {
+        PrivacyManifest.make(
+            provider: rewriteProvider,
+            customEndpoint: customEndpoint
+        )
+    }
     var privacyStatus: String {
-        rewriteProvider == .openRouter
-            ? "Audio stays local; transcript is sent to OpenRouter"
-            : "Audio + transcript remain local"
+        privacyManifest.summary
     }
 
     func toggleRecording() {
@@ -140,8 +167,7 @@ final class AppModel: ObservableObject {
                 text,
                 tone: tone,
                 provider: rewriteProvider,
-                apiKey: openRouterAPIKey,
-                openRouterModel: openRouterModel
+                remoteConfiguration: remoteConfiguration
             )
             polishedText = result.text
             rewriteSource = result.source
@@ -156,5 +182,22 @@ final class AppModel: ObservableObject {
         phase = .idle
         errorMessage = message
         statusMessage = "Something needs attention."
+    }
+
+    private var remoteConfiguration: DirectProviderService.Configuration? {
+        switch rewriteProvider {
+        case .apple:
+            nil
+        case .openAI:
+            .openAI(apiKey: openAIAPIKey, model: openAIModel)
+        case .anthropic:
+            .anthropic(apiKey: anthropicAPIKey, model: anthropicModel)
+        case .custom:
+            .custom(
+                endpoint: customEndpoint,
+                apiKey: customAPIKey,
+                model: customModel
+            )
+        }
     }
 }

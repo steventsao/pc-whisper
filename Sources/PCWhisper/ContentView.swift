@@ -10,7 +10,8 @@ struct ContentView: View {
             ScrollView {
                 VStack(spacing: 20) {
                     recordCard
-                    rewriteSettingsCard
+                    RewriteSettingsView(model: model)
+                    PrivacyBoundaryView(manifest: model.privacyManifest)
                     if let error = model.errorMessage { errorBanner(error) }
                     textCard(
                         title: "What Whisper heard",
@@ -91,43 +92,6 @@ struct ContentView: View {
         }
         .padding(20)
         .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 16))
-    }
-
-    private var rewriteSettingsCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Label("Rewrite engine", systemImage: "sparkles")
-                    .font(.headline)
-                Spacer()
-                Picker("Rewrite engine", selection: $model.rewriteProvider) {
-                    ForEach(RewriteService.Provider.allCases) { Text($0.rawValue).tag($0) }
-                }
-                .labelsHidden()
-                .frame(width: 220)
-            }
-            if model.rewriteProvider == .openRouter {
-                HStack {
-                    Picker("Model", selection: $model.openRouterModel) {
-                        ForEach(OpenRouterService.Model.choices) { choice in
-                            Text(choice.name).tag(choice.id)
-                        }
-                    }
-                    SecureField("OpenRouter API key (sk-or-v1-…)", text: $model.openRouterAPIKey)
-                        .textFieldStyle(.roundedBorder)
-                        .frame(minWidth: 260)
-                    Link("Create key", destination: URL(string: "https://openrouter.ai/settings/keys")!)
-                }
-                Text("The key is stored in your Mac Keychain. Your transcript is sent to the selected OpenRouter model; microphone audio remains local.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            } else {
-                Text("Private and free, but Apple’s model can occasionally be over-cautious. Refusals automatically fall back to the offline rewriter.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-        }
-        .padding(16)
-        .background(.quaternary.opacity(0.35), in: RoundedRectangle(cornerRadius: 14))
     }
 
     private func textCard(title: String, subtitle: String, text: Binding<String>, icon: String, showActions: Bool = false) -> some View {
